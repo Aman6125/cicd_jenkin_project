@@ -1,9 +1,20 @@
-pipleline{
+pipeline {
     agent any
-    stages{
-        stage('hello'){
-            steps{
-                echo 'hello world'
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building React App...'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying app...'
             }
         }
     }
