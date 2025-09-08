@@ -1,21 +1,25 @@
 pipeline {
     agent any
 
-    stages {
-        stage('Build') {
-            steps {
-                echo 'Building React App...'
+stages{
+    stage('build'){
+        agent{
+            docker{
+                image 'node:18-alpine'
+                reuseNode true // reuse the node for the next stage
+
             }
         }
-        stage('Test') {
-            steps {
-                echo 'Running tests...'
-            }
-        }
-        stage('Deploy') {
-            steps {
-                echo 'Deploying app...'
-            }
+        steps{
+            sh'''
+             ls -l
+             node --version
+             npm --verion
+             npm install 
+             npm run build
+             ls -l
+
+            '''
         }
     }
 }
